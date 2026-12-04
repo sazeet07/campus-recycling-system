@@ -1,0 +1,324 @@
+
+/* Campus Recycling Dashboard */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7f5;
+    color: #26352d;
+}
+
+/* Sidebar */
+
+.sidebar {
+    background: #123d2b;
+    color: white;
+    min-height: 100vh;
+    padding: 28px 20px;
+    position: relative;
+}
+
+.brand {
+    font-weight: bold;
+    margin-bottom: 45px;
+    font-size: 21px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    color: #d8e8dd;
+    text-decoration: none;
+    padding: 13px 15px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #28764d;
+    color: white;
+}
+
+.sidebar-footer {
+    position: absolute;
+    bottom: 25px;
+    left: 20px;
+    font-size: 12px;
+    color: #b8d1c0;
+}
+
+/* Main Content */
+
+.main-content {
+    padding: 30px 35px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.topbar h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #183d2c;
+}
+
+.topbar p {
+    color: #78877e;
+    margin-top: 5px;
+}
+
+.system-status {
+    background: #e1f4e8;
+    color: #237044;
+    padding: 10px 16px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: #28a45b;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+/* Section Headings */
+
+.section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #244a35;
+    margin-bottom: 20px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+/* Summary Cards */
+
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    min-height: 150px;
+    border: 1px solid #e6eee8;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.stat-card span {
+    color: #718078;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    font-size: 32px;
+    font-weight: bold;
+    color: #246b43;
+    margin: 13px 0 8px;
+}
+
+.stat-card small {
+    color: #8a968f;
+}
+
+/* Bin Table */
+
+.bin-table {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.bin-table thead {
+    background: #e5f1e9;
+    color: #244a35;
+}
+
+.bin-table th,
+.bin-table td {
+    padding: 16px;
+    vertical-align: middle;
+}
+
+.bin-table tbody tr:hover {
+    background: #f0f8f2;
+}
+
+.progress {
+    height: 10px;
+    min-width: 100px;
+    background: #e5eee8;
+}
+
+.progress-bar {
+    border-radius: 10px;
+}
+
+/* Status Labels */
+
+.status-badge {
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-normal {
+    background: #dff3e5;
+    color: #237044;
+}
+
+.status-warning {
+    background: #fff1cf;
+    color: #986600;
+}
+
+.status-full {
+    background: #ffe0df;
+    color: #b52e2b;
+}
+
+/* Chart */
+
+.chart-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e6eee8;
+    min-height: 300px;
+}
+
+.chart-card canvas {
+    max-height: 300px;
+}
+
+/* Alerts */
+
+.alert-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.alert-item {
+    background: #fff0ef;
+    border-left: 5px solid #dc5148;
+    padding: 16px;
+    border-radius: 8px;
+    color: #8e302b;
+}
+
+.alert-item strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* QR Code */
+
+.qr-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e6eee8;
+    max-width: 600px;
+}
+
+.qr-card label {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+#qrcode {
+    margin-top: 20px;
+    min-height: 20px;
+}
+
+#qrcode img,
+#qrcode canvas {
+    margin: 15px auto;
+}
+
+#reader {
+    width: 100%;
+    max-width: 400px;
+    margin-top: 20px;
+}
+
+#scanResult {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #246b43;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px 10px;
+    color: #849189;
+    font-size: 13px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+    .sidebar {
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .brand {
+        margin-bottom: 15px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        padding: 22px 15px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+}

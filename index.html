@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Recycling Management Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <aside class="col-md-2 sidebar">
+            <h4 class="brand">♻ RecycleTrack</h4>
+
+            <nav>
+                <a href="#dashboard" class="active">Dashboard</a>
+                <a href="#bins">Recycling Bins</a>
+                <a href="#alerts">Alerts</a>
+                <a href="#qr-section">QR Codes</a>
+                <a href="#reports">Reports</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                Campus Recycling System
+            </div>
+        </aside>
+
+        <main class="col-md-10 main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>Recycling Dashboard</h2>
+                    <p>Campus Bin Monitoring and Reporting System</p>
+                </div>
+
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    Demo Mode
+                </div>
+            </header>
+
+            <!-- Overview -->
+            <section id="dashboard">
+                <h4 class="section-title">Overview</h4>
+
+                <div class="row g-3">
+
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <span>Total Bins</span>
+                            <h2 id="totalBins">5</h2>
+                            <small>Registered recycling bins</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <span>Average Fill Level</span>
+                            <h2 id="averageFill">0%</h2>
+                            <small>Across all bins</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <span>Bins Requiring Collection</span>
+                            <h2 id="fullBins">0</h2>
+                            <small>Fill level at 80% or above</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <span>Active Alerts</span>
+                            <h2 id="alertCount">0</h2>
+                            <small>Bins needing attention</small>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Bin Monitoring -->
+            <section id="bins" class="mt-5">
+                <div class="section-heading">
+                    <h4 class="section-title">Recycling Bin Monitoring</h4>
+                    <button class="btn btn-success" onclick="refreshDashboard()">
+                        Refresh Data
+                    </button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table bin-table">
+                        <thead>
+                            <tr>
+                                <th>Bin ID</th>
+                                <th>Location</th>
+                                <th>Category</th>
+                                <th>Fill Level</th>
+                                <th>Status</th>
+                                <th>Data Source</th>
+                            </tr>
+                        </thead>
+                        <tbody id="binTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Fill Chart -->
+            <section class="mt-5">
+                <h4 class="section-title">Fill Level Analysis</h4>
+                <div class="chart-card">
+                    <canvas id="fillChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Alerts -->
+            <section id="alerts" class="mt-5">
+                <h4 class="section-title">Overflow Alerts</h4>
+                <div id="alertList" class="alert-container">
+                    <p>No active overflow alerts.</p>
+                </div>
+            </section>
+
+            <!-- QR Generator -->
+            <section id="qr-section" class="mt-5">
+                <h4 class="section-title">QR Code Generator</h4>
+
+                <div class="qr-card">
+                    <label for="qrBinSelect">Select recycling bin</label>
+
+                    <select id="qrBinSelect" class="form-select">
+                        <option value="BIN-001">BIN-001</option>
+                        <option value="BIN-002">BIN-002</option>
+                        <option value="BIN-003">BIN-003</option>
+                        <option value="BIN-004">BIN-004</option>
+                        <option value="BIN-005">BIN-005</option>
+                    </select>
+
+                    <button class="btn btn-success mt-3" onclick="generateQR()">
+                        Generate QR Code
+                    </button>
+
+                    <div id="qrcode"></div>
+                </div>
+            </section>
+
+            <!-- QR Scanner -->
+            <section class="mt-5">
+                <h4 class="section-title">QR Code Scanner</h4>
+
+                <div class="qr-card">
+                    <p>Scan a recycling bin QR code to identify the bin.</p>
+
+                    <button class="btn btn-primary" onclick="startScanner()">
+                        Start Scanner
+                    </button>
+
+                    <button class="btn btn-secondary" onclick="stopScanner()">
+                        Stop Scanner
+                    </button>
+
+                    <div id="reader"></div>
+                    <p id="scanResult">No QR code scanned yet.</p>
+                </div>
+            </section>
+
+            <!-- Reports -->
+            <section id="reports" class="mt-5 mb-5">
+                <h4 class="section-title">Bin Reports</h4>
+
+                <div class="qr-card">
+                    <p>Users can report overflow, damage or other bin issues.</p>
+
+                    <a href="/report" class="btn btn-success">
+                        Open Reporting Form
+                    </a>
+                </div>
+
+                <div class="table-responsive mt-4">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Report ID</th>
+                                <th>Bin ID</th>
+                                <th>Issue Type</th>
+                                <th>Description</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reportsTableBody">
+                            <tr>
+                                <td colspan="6">Loading reports...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <button class="btn btn-success" onclick="loadReports()">
+                    Refresh Reports
+                </button>
+            </section>
+
+            <footer>
+                Campus Recycling Bin Monitoring and Reporting System
+            </footer>
+
+        </main>
+    </div>
+</div>
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>
