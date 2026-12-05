@@ -19,6 +19,7 @@
 <div class="container-fluid">
     <div class="row">
 
+        <!-- SIDEBAR -->
         <aside class="col-md-2 sidebar">
             <h4 class="brand">♻ RecycleTrack</h4>
 
@@ -28,7 +29,7 @@
                 <a href="#alerts">Alerts</a>
                 <a href="#qr-section">QR Codes</a>
                 <a href="#reports">Reports</a>
-                <a href="/staff/login">Staff Login</a>
+                <a href="/staff">Staff Portal</a>
             </nav>
 
             <div class="sidebar-footer">
@@ -36,8 +37,10 @@
             </div>
         </aside>
 
+        <!-- MAIN CONTENT -->
         <main class="col-md-10 main-content">
 
+            <!-- HEADER -->
             <header class="topbar">
                 <div>
                     <h2>Recycling Dashboard</h2>
@@ -50,7 +53,7 @@
                 </div>
             </header>
 
-            <!-- Overview -->
+            <!-- DASHBOARD OVERVIEW -->
             <section id="dashboard">
                 <h4 class="section-title">Overview</h4>
 
@@ -91,10 +94,12 @@
                 </div>
             </section>
 
-            <!-- Bin Monitoring -->
+            <!-- BIN MONITORING -->
             <section id="bins" class="mt-5">
+
                 <div class="section-heading">
                     <h4 class="section-title">Recycling Bin Monitoring</h4>
+
                     <button class="btn btn-success" onclick="refreshDashboard()">
                         Refresh Data
                     </button>
@@ -102,6 +107,7 @@
 
                 <div class="table-responsive">
                     <table class="table bin-table">
+
                         <thead>
                             <tr>
                                 <th>Bin ID</th>
@@ -112,32 +118,50 @@
                                 <th>Data Source</th>
                             </tr>
                         </thead>
+
                         <tbody id="binTableBody"></tbody>
+
                     </table>
                 </div>
+
             </section>
 
-            <!-- Fill Chart -->
+            <!-- FILL LEVEL CHART -->
             <section class="mt-5">
+
                 <h4 class="section-title">Fill Level Analysis</h4>
+
                 <div class="chart-card">
                     <canvas id="fillChart"></canvas>
                 </div>
+
+                <p class="text-muted small text-center mt-2">
+                    Fill-level readings are demonstration data.
+                    The data source for each bin is displayed in the
+                    Bin Monitoring table. The red dashed line indicates
+                    the 80% collection threshold.
+                </p>
+
             </section>
 
-            <!-- Alerts -->
+            <!-- OVERFLOW ALERTS -->
             <section id="alerts" class="mt-5">
+
                 <h4 class="section-title">Overflow Alerts</h4>
+
                 <div id="alertList" class="alert-container">
                     <p>No active overflow alerts.</p>
                 </div>
+
             </section>
 
-            <!-- QR Generator -->
+            <!-- QR CODE GENERATOR -->
             <section id="qr-section" class="mt-5">
+
                 <h4 class="section-title">QR Code Generator</h4>
 
                 <div class="qr-card">
+
                     <label for="qrBinSelect">Select recycling bin</label>
 
                     <select id="qrBinSelect" class="form-select">
@@ -153,14 +177,18 @@
                     </button>
 
                     <div id="qrcode"></div>
+
                 </div>
+
             </section>
 
-            <!-- QR Scanner -->
+            <!-- QR CODE SCANNER -->
             <section class="mt-5">
+
                 <h4 class="section-title">QR Code Scanner</h4>
 
                 <div class="qr-card">
+
                     <p>Scan a recycling bin QR code to identify the bin.</p>
 
                     <button class="btn btn-primary" onclick="startScanner()">
@@ -172,24 +200,32 @@
                     </button>
 
                     <div id="reader"></div>
+
                     <p id="scanResult">No QR code scanned yet.</p>
+
                 </div>
+
             </section>
 
-            <!-- Reports -->
+            <!-- REPORTS -->
             <section id="reports" class="mt-5 mb-5">
+
                 <h4 class="section-title">Bin Reports</h4>
 
                 <div class="qr-card">
+
                     <p>Users can report overflow, damage or other bin issues.</p>
 
                     <a href="/report" class="btn btn-success">
                         Open Reporting Form
                     </a>
+
                 </div>
 
                 <div class="table-responsive mt-4">
+
                     <table class="table table-striped table-hover">
+
                         <thead>
                             <tr>
                                 <th>Report ID</th>
@@ -206,19 +242,24 @@
                                 <td colspan="6">Loading reports...</td>
                             </tr>
                         </tbody>
+
                     </table>
+
                 </div>
 
                 <button class="btn btn-success" onclick="loadReports()">
                     Refresh Reports
                 </button>
+
             </section>
 
+            <!-- FOOTER -->
             <footer>
                 Campus Recycling Bin Monitoring and Reporting System
             </footer>
 
         </main>
+
     </div>
 </div>
 
