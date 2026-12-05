@@ -21,6 +21,10 @@ STAFF_PASSWORD = "Staff@12345"
 
 VALID_STATUSES = ["Pending", "In Progress", "Resolved"]
 
+VALID_BIN_IDS = [
+    "BIN-001", "BIN-002", "BIN-003", "BIN-004", "BIN-005"
+]
+
 
 # ------------------------------------------
 # DATABASE CONNECTION
@@ -35,6 +39,7 @@ def get_db():
 def create_database():
     conn = get_db()
 
+    # Student reports table
     conn.execute("""
         CREATE TABLE IF NOT EXISTS reports (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -46,6 +51,7 @@ def create_database():
         )
     """)
 
+    # Check existing report table columns
     columns = [
         row["name"]
         for row in conn.execute(
@@ -64,6 +70,16 @@ def create_database():
             ALTER TABLE reports
             ADD COLUMN created_at TEXT
         """)
+
+    # Bin readings table
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS bin_readings (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            bin_id TEXT NOT NULL,
+            fill_level INTEGER NOT NULL,
+            recorded_at TEXT NOT NULL
+        )
+    """)
 
     conn.commit()
     conn.close()
@@ -111,26 +127,22 @@ def javascript():
 
 @app.route("/report", methods=["GET", "POST"])
 def report():
+    selected_bin = request.args.get("bin", "").strip()
+
+    valid_bins = VALID_BIN_IDS
+
+    if selected_bin not in valid_bins:
+        selected_bin = ""
 
     if request.method == "POST":
+        bin_id = request.form.get("bin_id", "").strip()
+        issue_type = request.form.get("issue_type", "").strip()
+        description = request.form.get("description", "").strip()
 
-        bin_id = request.form.get(
-            "bin_id", ""
-        ).strip()
-
-        issue_type = request.form.get(
-            "issue_type", ""
-        ).strip()
-
-        description = request.form.get(
-            "description", ""
-        ).strip()
-
-        if not bin_id or not issue_type:
-            return "Please select a bin and issue type.", 400
+        if bin_id not in valid_bins or not issue_type:
+            return "Please select a valid bin and issue type.", 400
 
         conn = get_db()
-
         conn.execute("""
             INSERT INTO reports
             (bin_id, issue_type, description, status, created_at)
@@ -142,7 +154,6 @@ def report():
             "Pending",
             datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         ))
-
         conn.commit()
         conn.close()
 
@@ -153,18 +164,14 @@ def report():
     <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport"
-              content="width=device-width, initial-scale=1">
-
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Report Bin Issue</title>
-
         <style>
             body {
                 font-family: Arial, sans-serif;
                 background: #f3f7f4;
                 padding: 30px 15px;
             }
-
             .container {
                 max-width: 550px;
                 margin: auto;
@@ -172,17 +179,12 @@ def report():
                 padding: 28px;
                 border-radius: 12px;
             }
-
-            h1 {
-                color: #175b3b;
-            }
-
+            h1 { color: #175b3b; }
             label {
                 display: block;
                 margin-top: 18px;
                 font-weight: bold;
             }
-
             select, textarea {
                 width: 100%;
                 padding: 12px;
@@ -191,11 +193,7 @@ def report():
                 border-radius: 6px;
                 box-sizing: border-box;
             }
-
-            textarea {
-                min-height: 110px;
-            }
-
+            textarea { min-height: 110px; }
             button {
                 margin-top: 22px;
                 padding: 12px 20px;
@@ -205,69 +203,46 @@ def report():
                 border-radius: 6px;
                 cursor: pointer;
             }
-
-            a {
-                color: #198754;
-            }
+            a { color: #198754; }
         </style>
     </head>
-
     <body>
         <div class="container">
-
             <h1>Report a Bin Issue</h1>
-
             <p>
                 Report overflow, damage or another
                 recycling bin problem.
             </p>
-
             <form method="POST">
-
                 <label>Select Recycling Bin</label>
-
                 <select name="bin_id" required>
                     <option value="">Select a bin</option>
-                    <option value="BIN-001">BIN-001</option>
-                    <option value="BIN-002">BIN-002</option>
-                    <option value="BIN-003">BIN-003</option>
-                    <option value="BIN-004">BIN-004</option>
-                    <option value="BIN-005">BIN-005</option>
+                    <option value="BIN-001" {% if selected_bin == "BIN-001" %}selected{% endif %}>BIN-001</option>
+                    <option value="BIN-002" {% if selected_bin == "BIN-002" %}selected{% endif %}>BIN-002</option>
+                    <option value="BIN-003" {% if selected_bin == "BIN-003" %}selected{% endif %}>BIN-003</option>
+                    <option value="BIN-004" {% if selected_bin == "BIN-004" %}selected{% endif %}>BIN-004</option>
+                    <option value="BIN-005" {% if selected_bin == "BIN-005" %}selected{% endif %}>BIN-005</option>
                 </select>
 
                 <label>Issue Type</label>
-
                 <select name="issue_type" required>
                     <option value="">Select an issue</option>
                     <option value="Overflow">Overflow</option>
                     <option value="Damage">Damage</option>
-                    <option value="Incorrect Signage">
-                        Incorrect Signage
-                    </option>
+                    <option value="Incorrect Signage">Incorrect Signage</option>
                     <option value="Other">Other</option>
                 </select>
 
                 <label>Description</label>
+                <textarea name="description" placeholder="Describe the issue (optional)"></textarea>
 
-                <textarea
-                    name="description"
-                    placeholder="Describe the issue (optional)">
-                </textarea>
-
-                <button type="submit">
-                    Submit Report
-                </button>
-
+                <button type="submit">Submit Report</button>
             </form>
-
-            <p>
-                <a href="/">Back to Dashboard</a>
-            </p>
-
+            <p><a href="/">Back to Dashboard</a></p>
         </div>
     </body>
     </html>
-    """)
+    """, selected_bin=selected_bin)
 
 
 @app.route("/report/done")
@@ -309,11 +284,111 @@ def get_reports():
 
 
 # ------------------------------------------
+# BIN READINGS DATABASE API
+# ------------------------------------------
+
+@app.route("/api/bin-readings", methods=["GET"])
+def get_bin_readings():
+
+    conn = get_db()
+
+    readings = conn.execute("""
+        SELECT b.bin_id, b.fill_level, b.recorded_at
+        FROM bin_readings AS b
+        INNER JOIN (
+            SELECT bin_id, MAX(id) AS latest_id
+            FROM bin_readings
+            GROUP BY bin_id
+        ) AS latest
+        ON b.id = latest.latest_id
+        ORDER BY b.bin_id
+    """).fetchall()
+
+    conn.close()
+
+    result = []
+
+    for row in readings:
+        item = dict(row)
+
+        if item["fill_level"] >= 80:
+            item["status"] = "Warning"
+        else:
+            item["status"] = "Normal"
+
+        result.append(item)
+
+    return jsonify({
+        "readings": result
+    })
+
+
+@app.route("/api/bin-readings", methods=["POST"])
+def save_bin_reading():
+
+    data = request.get_json(silent=True) or {}
+
+    bin_id = str(data.get("bin_id", "")).strip().upper()
+    fill_level = data.get("fill_level")
+
+    if bin_id not in VALID_BIN_IDS:
+        return jsonify({
+            "error": "Invalid bin_id."
+        }), 400
+
+    try:
+        fill_level = int(fill_level)
+    except (TypeError, ValueError):
+        return jsonify({
+            "error": "fill_level must be a whole number from 0 to 100."
+        }), 400
+
+    if not 0 <= fill_level <= 100:
+        return jsonify({
+            "error": "fill_level must be between 0 and 100."
+        }), 400
+
+    recorded_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    conn = get_db()
+
+    cursor = conn.execute("""
+        INSERT INTO bin_readings
+        (bin_id, fill_level, recorded_at)
+        VALUES (?, ?, ?)
+    """, (
+        bin_id,
+        fill_level,
+        recorded_at
+    ))
+
+    reading_id = cursor.lastrowid
+
+    conn.commit()
+    conn.close()
+
+    status = "Warning" if fill_level >= 80 else "Normal"
+
+    return jsonify({
+        "message": "Bin reading saved successfully.",
+        "id": reading_id,
+        "bin_id": bin_id,
+        "fill_level": fill_level,
+        "status": status,
+        "recorded_at": recorded_at
+    }), 201
+
+
+# ------------------------------------------
 # STAFF LOGIN
 # ------------------------------------------
 
 @app.route("/staff/login", methods=["GET", "POST"])
 def staff_login():
+
+    # If already logged in, go directly to staff portal
+    if session.get("staff_logged_in"):
+        return redirect(url_for("staff_dashboard"))
 
     error = ""
 
@@ -1063,9 +1138,11 @@ def health():
 # START APPLICATION
 # ------------------------------------------
 
-if __name__ == "__main__":
+# Initialise database when PythonAnywhere imports this application.
+create_database()
 
-    create_database()
+
+if __name__ == "__main__":
 
     app.run(
         host="127.0.0.1",
